@@ -1,4 +1,4 @@
-# 04 — Synthetic Example (Wrong-Day Late)
+# 06 — Synthetic Example (Wrong-Day Late)
 
 **Label:** Synthetic demonstration — not live operations, measured performance, official policy, or a production system. All values below are fictional.
 

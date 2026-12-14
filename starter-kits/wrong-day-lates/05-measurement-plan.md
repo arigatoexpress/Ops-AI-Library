@@ -15,7 +15,7 @@
 
 ## Pilot scorecard (30 days)
 
-See docs/pilot-scorecard.md for the full template. Key fields for this pilot:
+See [docs/pilot-scorecard.md](../../docs/pilot-scorecard.md) for the full template. Key fields for this pilot:
 
 | Metric | Target |
 | --- | --- |

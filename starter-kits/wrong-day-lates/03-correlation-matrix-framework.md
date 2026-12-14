@@ -38,6 +38,28 @@ For each metric pair over the same period:
 
 An outlier is a single data point that breaks the pattern. Flag it, label it a hypothesis, and never treat it as a cause. Example: "Feeder 3 arrived 40 minutes late on Tuesday while wrong-day lates spiked — hypothesis: feeder delay contributed; verify against the feeder log."
 
+### Black-swan signal checklist
+
+Flag any of these as a **BLACK SWAN CANDIDATE**. A flag means "investigate before acting" — it does not mean "act."
+
+1. Any metric moving more than **two standard deviations** from its period baseline.
+2. A value **outside any range seen in the prior comparison period**.
+3. A **reversal of a stable trend** (e.g., three periods of improving met rate followed by a sharp drop).
+4. **Simultaneous movement** in three or more pairs from the matrix in the same period.
+5. A metric that is **missing or undefined** in the source when peers expect it — a data-quality black swan.
+
+### Candidate correlation pairs (starting hypotheses)
+
+| ID | Pair | Direction to watch | Why it matters | Falsifier |
+| --- | --- | --- | --- | --- |
+| C1 | Volume ↑ vs commitment met rate ↓ | Inverse | Load pressure hypothesis | Met rate holds under higher volume |
+| C2 | TLH variance ↑ vs right-day late rate ↑ | Same direction | Labor gap hypothesis | Lates hold when TLH variance is low |
+| C3 | Sort occupancy ↑ vs right-day late rate ↑ | Same direction | Bottleneck hypothesis | Lates independent of occupancy |
+| C4 | Equipment down events ↑ vs wrong-day lates ↑ | Same direction | Capacity shock hypothesis | Lates independent of down events |
+| C5 | Weather severity band ↑ vs wrong-day lates ↑ | Same direction | External shock hypothesis | Lates independent of weather band |
+| C6 | Staffing variance ↑ vs commitment met rate ↓ | Inverse | Coverage hypothesis | Met rate stable across staffing variance |
+| C7 | Right-day late rate ↑ vs escalation volume ↑ | Same direction | Customer-risk hypothesis | Escalations flat despite right-day lates |
+
 ## Step 4 — Recommend next steps
 
 For each confirmed co-movement and each flagged outlier, recommend the smallest reversible check:

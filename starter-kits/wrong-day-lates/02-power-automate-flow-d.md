@@ -29,7 +29,7 @@
 | 1 | Trigger: Manual button / Adaptive Card "Draft late-arrival triage" | Manager only |
 | 2 | Input: ScrubbedNotes (multiline) + OperationType (station/sort hub/P&D/linehaul) + Period | Helper text: no PII, no tracking numbers |
 | 3 | Keyword/regex scan for long numeric IDs and email-like patterns | If hit → return "Scrub first" message; do not call AI |
-| 4 | Compose the Gemini prompt from the starter-kit agent instruction + inputs | Use the 01-gemini-enterprise-pack.md block |
+| 4 | Compose the Gemini prompt from the starter-kit agent instruction (`01-gemini-enterprise-pack.md`) + inputs | Canonical path: `starter-kits/wrong-day-lates/01-gemini-enterprise-pack.md` |
 | 5 | Call approved AI connector (Gemini Enterprise) | Branch: if connector unavailable → create task "Human triage needed" |
 | 6 | Return draft **only to the runner** (chat/email to self) | No channel post, no customer contact |
 | 7 | **Start and wait for an approval** (content owner) | If rejected → log and end |
