@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 - Consolidate starter-kit into starter-kits/wrong-day-lates and check starter-kit links
+
+- Removed redundant v1.0 `starter-kit/` folder after migrating its unique worked synthetic walkthrough to `starter-kits/wrong-day-lates/06-synthetic-example.md` and preserving the black-swan checklist + candidate correlation pairs table inside `03-correlation-matrix-framework.md`.
+- Fixed broken relative companion links (`../` -> `../../`) inside `starter-kits/wrong-day-lates/README.md` and `05-measurement-plan.md`.
+- Upgraded `scripts/check-docs.mjs` to validate relative Markdown links across `README.md`, `MAINTAINER.md`, and `starter-kits/**/*.md` and forbid reintroducing a duplicate `starter-kit/` root directory.
+
 ## 2026-10-06 - Exact prompt count in the docs check
 
 - `scripts/check-docs.mjs` requires exactly 49 prompts and required IDs P00, P01, P08, P20, and P44–P48. The success line for those IDs prints only when every required ID is present.

@@ -46,12 +46,19 @@ const required = [
   "playbooks/gcp-sandbox.md",
   "demos/01-shift-brief.md",
   "starter-kits/wrong-day-lates/README.md",
+  "starter-kits/wrong-day-lates/06-synthetic-example.md",
 ];
 
 for (const f of required) {
   if (!exists(f)) fail(`missing ${f}`);
 }
 ok(`required files present (${required.length})`);
+
+if (exists("starter-kit")) {
+  fail("legacy duplicate folder starter-kit/ must remain consolidated into starter-kits/wrong-day-lates/");
+} else {
+  ok("no duplicate starter-kit/ directory");
+}
 
 // Exact count catches a stale committed index. A floor such as ">= 40" let a
 // short index pass while the catalog already listed 49 prompts.
@@ -91,18 +98,44 @@ if (!explorer.includes("scanSensitive") && !explorer.includes("Sensitivity scan"
   warn("explorer may be missing sensitivity scan (older build?)");
 else ok("explorer has sensitivity features or legacy copy");
 
-// relative markdown links in README
-const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+// relative markdown links in README, MAINTAINER, and starter-kits/
 const linkRe = /\]\((?!https?:|mailto:|#)([^)]+)\)/g;
-let m;
-while ((m = linkRe.exec(readme))) {
-  let target = m[1].split("#")[0].split("?")[0];
-  if (!target) continue;
-  target = decodeURIComponent(target);
-  if (!exists(target)) fail(`README broken link: ${target}`);
+function checkRelativeLinks(relPath) {
+  const absPath = path.join(root, relPath);
+  const content = fs.readFileSync(absPath, "utf8");
+  let match;
+  let broken = 0;
+  while ((match = linkRe.exec(content))) {
+    let target = match[1].split("#")[0].split("?")[0].trim();
+    if (!target) continue;
+    target = decodeURIComponent(target);
+    const resolved = path.resolve(path.dirname(absPath), target);
+    if (!fs.existsSync(resolved)) {
+      fail(`${relPath} broken link: ${target}`);
+      broken++;
+    }
+  }
+  return broken;
 }
-ok("README relative links resolve");
 
+function listMarkdownFiles(relDir) {
+  const results = [];
+  const start = path.join(root, relDir);
+  if (!fs.existsSync(start)) return results;
+  for (const ent of fs.readdirSync(start, { withFileTypes: true })) {
+    const rel = toPosix(path.join(relDir, ent.name));
+    if (ent.isDirectory()) results.push(...listMarkdownFiles(rel));
+    else if (ent.name.endsWith(".md")) results.push(rel);
+  }
+  return results;
+}
+
+const linkTargets = ["README.md", "MAINTAINER.md", ...listMarkdownFiles("starter-kits")];
+let brokenLinks = 0;
+for (const relPath of linkTargets) brokenLinks += checkRelativeLinks(relPath);
+if (brokenLinks === 0) ok(`relative links resolve across ${linkTargets.length} doc(s)`);
+
+const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 if (!readme.includes("explorer.html")) warn("README should feature explorer.html");
 if (!readme.includes("AI drafts")) warn("README missing core rule phrase");
 
