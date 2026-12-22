@@ -58,3 +58,7 @@ jobs:
       - name: Zero-click prototype unit tests (synthetic, offline)
         working-directory: concepts/zero-click-compliance/prototype
         run: python3 -m unittest discover -s tests -v
+
+      - name: Smith Agent runtime guard unit tests (synthetic, offline)
+        working-directory: concepts/smith-agent/prototype
+        run: python3 -m unittest discover -s tests -v

@@ -25,7 +25,7 @@ Not a production app monorepo.
 - Keep prototype fixtures synthetic and use reserved `.invalid` addresses.
 - Apply `demos/synthetic-data-standard.md` to cross-concept demonstrations.
 - Treat title-only or inaccessible SharePoint items as pending sources; never infer their contents.
-- Run the Zero-Click unit tests when its prototype changes.
+- Run the Zero-Click and Smith Agent prototype unit tests when their prototypes change.
 
 ## Do not
 
@@ -42,3 +42,4 @@ Not a production app monorepo.
 - Explorer lists ~45 prompts and includes sensitivity scan  
 - README relative links resolve  
 - `python3 -m unittest discover -s concepts/zero-click-compliance/prototype/tests -v` passes
+- `python3 -m unittest discover -s concepts/smith-agent/prototype/tests -v` passes
