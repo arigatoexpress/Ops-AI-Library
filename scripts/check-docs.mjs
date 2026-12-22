@@ -130,7 +130,12 @@ function listMarkdownFiles(relDir) {
   return results;
 }
 
-const linkTargets = ["README.md", "MAINTAINER.md", ...listMarkdownFiles("starter-kits")];
+const linkTargets = [
+  "README.md",
+  "MAINTAINER.md",
+  ...listMarkdownFiles("starter-kits"),
+  ...listMarkdownFiles("concepts"),
+];
 let brokenLinks = 0;
 for (const relPath of linkTargets) brokenLinks += checkRelativeLinks(relPath);
 if (brokenLinks === 0) ok(`relative links resolve across ${linkTargets.length} doc(s)`);

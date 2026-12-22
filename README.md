@@ -105,6 +105,7 @@ Read the complete [product portfolio boundaries](docs/product-portfolio-boundari
 node scripts/build-prompt-index.mjs
 node scripts/check-docs.mjs
 python3 -m unittest discover -s concepts/zero-click-compliance/prototype/tests -v
+python3 -m unittest discover -s concepts/smith-agent/prototype/tests -v
 ```
 
 Commit the rebuilt `prompts/prompts.json` and `prompts/explorer.html` with your prompt edits. CI runs the same builder and fails if those files drift.

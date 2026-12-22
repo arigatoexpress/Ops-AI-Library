@@ -55,7 +55,7 @@ Concept-specific payloads should fit a common envelope so evidence can be audite
 }
 ```
 
-Real identifiers, credentials, route traces, employee records, and facility details must not be placed in public examples.
+Real identifiers, credentials, route traces, employee records, and facility details must not be placed in public examples. See the offline standard-library validator and SHA-256 receipt verifier in [concepts/smith-agent/prototype/README.md](smith-agent/prototype/README.md).
 
 ## Action ladder
 

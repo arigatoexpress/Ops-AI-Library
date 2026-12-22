@@ -7,7 +7,7 @@
 | Author / initiator | Travis Long |
 | Source version | 1.0 |
 | Source audience | NWST Region AI Team draft |
-| Repository status | Concept; orchestration pattern demonstrated, not production-approved |
+| Repository status | Synthetic proof of concept; runtime guard and SHA-256 audit receipt demonstrated offline ([prototype](smith-agent/prototype/README.md)), not production-approved |
 | Human decision | Whether an operational workflow is qualified, sufficiently specified, and safe to advance |
 
 ## Executive summary
